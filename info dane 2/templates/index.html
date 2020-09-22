@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lector de Archivos Excel</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Material+Icons">
+    <link rel="stylesheet"
+        href="https://unpkg.com/bootstrap-material-design@4.1.1/dist/css/bootstrap-material-design.min.css"
+        integrity="sha384-wXznGJNEXNG1NFsbm0ugrLFMQPWswR3lds2VeinahP8N0zJw9VWSopbjv2x7WCvX" crossorigin="anonymous">
+</head>
+
+<body style="background-color: lightsteelblue;">
+    <div class="container p-2">
+        <h1>Almacenar Excel en MongoDB</h1>
+        <hr>
+
+        <form action="http://localhost:5000/uploader" method="POST" enctype="multipart/form-data">
+            <div class="switch">
+                <label>
+                    <input id='checkbox' type='checkbox' name='checkbox'>
+                    <span class="bmd-switch-track"></span>
+                    <span class="text-dark">Parametrizar</span>
+                </label>
+            </div>
+
+            <br>
+            <div class="form-group">
+                <label for="colecciones">Colecciones</label>
+                <input id="colecciones" name="colecciones" type="text" class="form-control activables"
+                    aria-describedby="help" placeholder="Ingrese el nombre de las hojas que quiere almacenar" disabled>
+                <small id="help" class="form-text text-muted">
+                    Los nombres deben ir separados por coma, el nombre de la
+                    hoja será el nombre de la colección en MongoDB.
+                </small>
+            </div>
+
+            <label>Filas</label>
+            <div class="row">
+                <div class="form-group col-6">
+                    <input name="desde" type="number" class="form-control activables"
+                        placeholder="Ingrese el índice de la fila inicial" disabled>
+                </div>
+                <div class="form-group col-6">
+                    <input name="hasta" type="number" class="form-control activables"
+                        placeholder="Ingrese el índice de la fila final" disabled>
+                </div>
+            </div>
+
+            <label class="mt-2">Columnas, (Dejar vacío para AUTODETECCIÓN)</label>
+            <div id="columnas" class="row">
+                <!-- Contenido generado por JavaScript -->
+            </div>
+            <div class="btn-group float-right" role="group">
+                <button type="button" onclick="minus()" class="btn btn-raised btn-sm btn-dark">-</button>
+                <button type="button" onclick="plus()" class="btn btn-raised btn-sm btn-secondary">+</button>
+            </div>
+
+            <br>
+            <div class="form-group mt-3">
+                <label for="file">Importar Excel</label>
+                <input type="file" name="file" id="file" class="form-control-file" accept=".xls, .xlsx">
+            </div>
+            <input type="submit" class="btn btn-raised btn-success">
+        </form>
+    </div>
+
+    <script>
+        var cols = 0;
+
+        function plus() {
+            cols++;
+
+            let columnas = document.getElementById("columnas");
+
+            disabled = "disabled";
+            if (document.getElementById("checkbox").checked) {
+                disabled = "";
+            }
+
+            const columna = `<!-- Generado con JS -->
+            <div class="col-3 mt-2">
+                <input name="index" type="number" class="form-control activables"
+                placeholder="Ingrese el índice de la columna" ${disabled}>
+            </div>
+            <div class="col-6 mt-2">
+                <input name="name" type="text" class="form-control activables"
+                placeholder="Ingrese el nombre de la columna" ${disabled}>
+            </div>
+            <div class="col-1 mt-3">
+                <label class="checkbox-inline">
+                    <input type="checkbox" name="unique" value=${cols} class="activables" ${disabled}>
+                    <span class="checkbox-decorator">
+                        <span class="check"></span>
+                        <div class="ripple-container"></div>
+                    </span>
+                    Único
+                </label>
+            </div>
+            <div class="col-2 mt-3">
+                <label class="checkbox-inline">
+                    <input type="checkbox" name="required" value=${cols} class="activables" ${disabled}>
+                    <span class="checkbox-decorator">
+                        <span class="check"></span>
+                        <div class="ripple-container"></div>
+                    </span>
+                    Requerido
+                </label>
+            </div>`;
+
+            let containerOne = document.createElement('div');
+            containerOne.className = 'col-12';
+
+            let containerTwo = document.createElement('div');
+            containerTwo.className = 'row';
+            containerTwo.innerHTML = columna;
+
+            containerOne.appendChild(containerTwo);
+            columnas.appendChild(containerOne);
+        }
+
+        function minus() {
+            if (cols > 0) {
+                cols--;
+            }
+
+            let columnas = document.getElementById('columnas');
+            columnas.removeChild(columnas.lastElementChild);
+        }
+
+        var checkbox = document.getElementById("checkbox");
+        checkbox.onclick = function () {
+            activables = document.getElementsByClassName("activables");
+            for (const activable of activables) {
+                activable.disabled = !checkbox.checked;
+            }
+        };
+    </script>
+</body>
+
+</html>

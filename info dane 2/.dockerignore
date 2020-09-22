@@ -1,0 +1,6 @@
+# Ignoro la carpeta venv
+venv
+
+# También esta carpeta
+__pycache__/
+# uploads

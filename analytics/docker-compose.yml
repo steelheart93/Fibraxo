@@ -1,0 +1,43 @@
+# Especifico la versión de 'docker-compose' a utilizar
+version: "2"
+
+# Defino los contenedores/servicios a ejecutar
+services:
+    # Declaro el servicio de Angular
+    frontend:
+        container_name: frontend
+        # Reinicio el servicio al encender Docker
+        restart: always
+        # Construyo la imagen desde la carpeta 'frontend'
+        build: frontend
+        # Expongo el puerto 4200 en el 4200 de forma local
+        ports:
+            - "4200:4200"
+
+    # Declaro el servicio de NodeJS
+    backend:
+        container_name: backend
+        # Reinicio el servicio al encender Docker
+        restart: always
+        # Construyo la imagen desde la carpeta 'backend'
+        build: backend
+        # Expongo el puerto 3000 en el 3000 de forma local
+        ports:
+            - "3000:3000"
+        # Creo un enlace de este servicio con el otro
+        links:
+            - database
+
+    # Declaro el servicio de la DB
+    database:
+        container_name: database
+        # Reinicio el servicio al encender Docker
+        restart: always
+        # Descargo la imagen para este servicio
+        image: mongo
+        # Almaceno la información de la imagen localmente
+        volumes:
+            - ./database:/data/db
+        # Expongo el puerto 27017 en el 27017 de forma local
+        ports:
+            - "27017:27017"

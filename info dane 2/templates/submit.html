@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lector de Archivos Excel</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Material+Icons">
+    <link rel="stylesheet"
+        href="https://unpkg.com/bootstrap-material-design@4.1.1/dist/css/bootstrap-material-design.min.css"
+        integrity="sha384-wXznGJNEXNG1NFsbm0ugrLFMQPWswR3lds2VeinahP8N0zJw9VWSopbjv2x7WCvX" crossorigin="anonymous">
+</head>
+
+<body style="background-color: lightsteelblue;">
+    <div class="container p-4">
+        <h2>{{ mensaje }}</h2>
+        <a class="btn btn-primary btn-raised" href="{{ url_for('upload_file') }}">Regresar</a>
+
+        {% if ok %}
+        
+        <div class="col-12 pt-4">
+            <iframe src="{{ url_for('temporal') }}" width="100%" height="460px"></iframe>
+        </div>
+
+        {% endif %}
+    </div>
+</body>
+
+</html>

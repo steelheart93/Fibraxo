@@ -1,0 +1,5 @@
+# Ignoro la carpeta node_modules
+node_modules
+
+# Y el archivo .log
+npm-debug.log

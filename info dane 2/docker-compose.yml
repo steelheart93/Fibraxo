@@ -1,0 +1,21 @@
+version: "2"
+
+services:
+  backend:
+    container_name: backend
+    restart: always
+    build: .
+    ports:
+      - "5000:5000"
+    # volumes:
+    # - ./uploads:/uploads
+    links:
+      - database
+  database:
+    container_name: database
+    restart: always
+    image: mongo
+    volumes:
+      - ./database:/data/db
+    ports:
+      - "27017:27017"
